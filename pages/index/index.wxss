@@ -1,0 +1,158 @@
+/* pages/index/index.wxss */
+
+/* ========================================
+   整体页面布局（flex 布局）
+   Requirements: 1.1, 1.2
+   ======================================== */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100vh;
+  background-color: var(--bg-gray);
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ========================================
+   Header 样式
+   Requirements: 1.1, 1.2
+   ======================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background-color: var(--bg-white);
+  flex-shrink: 0;
+}
+
+.header-logo {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 1rpx;
+}
+
+.header-filter {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.header-filter:active {
+  background-color: var(--bg-gray);
+}
+
+.filter-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+/* ========================================
+   描述文字区域
+   Requirements: 2.1, 2.2
+   ======================================== */
+.description-area {
+  padding: 20rpx 32rpx 24rpx;
+  background-color: var(--bg-white);
+  flex-shrink: 0;
+}
+
+.description-text {
+  font-size: 28rpx;
+  color: var(--text-light);
+  line-height: 1.6;
+  text-align: center;
+  display: block;
+}
+
+/* ========================================
+   卡片容器区域（棋盘格背景）
+   Requirements: 3.4
+   ======================================== */
+.card-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 24rpx;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+
+/* 卡片占位符（临时，将在后续任务中替换为实际卡片组件） */
+.card-placeholder {
+  width: 560rpx;
+  height: 700rpx;
+  max-height: 90%;
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.placeholder-text {
+  font-size: 32rpx;
+  color: var(--text-light);
+}
+
+/* ========================================
+   Info Bar 样式
+   Requirements: 7.1, 7.2
+   ======================================== */
+.info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  background-color: var(--bg-white);
+  border-top: 1rpx solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.player-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.progress-label {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.progress-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* ========================================
+   Tab Bar 占位符（临时，将在任务 8 中实现为组件）
+   Requirements: 8.1, 8.2
+   ======================================== */
+.tab-bar-placeholder {
+  height: 100rpx;
+  background-color: var(--bg-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1rpx solid #E5E7EB;
+  flex-shrink: 0;
+}

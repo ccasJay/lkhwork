@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "card-stack": "/components/card-stack/card-stack",
+    "tab-bar": "/components/tab-bar/tab-bar"
+  }
+}

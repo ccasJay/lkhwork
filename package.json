@@ -1,0 +1,13 @@
+{
+  "name": "tinder-card-swipe-miniprogram",
+  "version": "1.0.0",
+  "description": "微信小程序 - Tinder风格卡片滑动交互",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "devDependencies": {
+    "fast-check": "^3.15.0",
+    "jest": "^29.7.0"
+  }
+}

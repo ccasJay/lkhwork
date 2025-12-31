@@ -1,0 +1,69 @@
+/* components/card-stack/card-stack.wxss */
+
+/* 卡片堆栈容器 */
+.card-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 卡片包装器 - 用于定位和层叠 */
+.card-wrapper {
+  position: absolute;
+  width: 560rpx;
+  height: 700rpx;
+  max-height: 90%;
+  transition: transform 0.3s ease-out;
+  will-change: transform, z-index;
+}
+
+/* 活动卡片（最上层） */
+.card-wrapper.active {
+  /* 活动卡片不需要额外的过渡效果，由触摸事件控制 */
+  transition: none;
+}
+
+/* 活动卡片动画状态 */
+.card-wrapper.active.animating {
+  transition: transform 0.3s ease-out;
+}
+
+/* 堆叠卡片（背景层） */
+.card-wrapper.stacked {
+  pointer-events: none;
+}
+
+/* 空状态提示 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  min-width: 400rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+  text-align: center;
+}

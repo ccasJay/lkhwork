@@ -1,0 +1,45 @@
+<!--components/card/card.wxml-->
+<view class="card" style="transform: translateX({{translateX}}px) rotate({{rotation}}deg);">
+  <!-- 卡片图片 - 正常显示 -->
+  <image 
+    wx:if="{{!imageError}}"
+    class="card-image" 
+    src="{{cardData.image}}" 
+    mode="aspectFill"
+    binderror="onImageError"
+  ></image>
+  
+  <!-- 图片加载失败时的占位图 -->
+  <view wx:if="{{imageError}}" class="card-image-placeholder">
+    <view class="placeholder-icon">👤</view>
+    <text class="placeholder-text">图片加载失败</text>
+  </view>
+  
+  <!-- 卡片信息区域 -->
+  <view class="card-info">
+    <text class="card-name">{{cardData.name}}</text>
+    <text class="card-profession">{{cardData.profession}}</text>
+  </view>
+  
+  <!-- 右滑 Overlay - 正向气泡 -->
+  <view 
+    class="overlay overlay-right" 
+    wx:if="{{overlayType === 'right'}}"
+    style="opacity: {{overlayOpacity}};"
+  >
+    <view class="overlay-bubble">
+      <text class="overlay-text">Would you like to join my team?</text>
+    </view>
+  </view>
+  
+  <!-- 左滑 Overlay - 负向气泡 -->
+  <view 
+    class="overlay overlay-left" 
+    wx:if="{{overlayType === 'left'}}"
+    style="opacity: {{overlayOpacity}};"
+  >
+    <view class="overlay-bubble">
+      <text class="overlay-text">Bye...</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- Header 区域 -->
+  <view class="header flex-between">
+    <text class="header-logo">Logo</text>
+    <view class="header-filter" bindtap="onFilterTap">
+      <image class="filter-icon" src="/images/filter.svg" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 描述文字区域 -->
+  <view class="description-area">
+    <text class="description-text">{{descriptionText}}</text>
+  </view>
+
+  <!-- 卡片容器区域（棋盘格背景） -->
+  <view class="card-container checkerboard-bg">
+    <!-- 卡片堆栈组件 -->
+    <card-stack
+      cards="{{cards}}"
+      currentIndex="{{currentIndex}}"
+      maxVisibleCards="{{3}}"
+      bind:swipeleft="onSwipeLeft"
+      bind:swiperight="onSwipeRight"
+    />
+  </view>
+
+  <!-- Info Bar 区域 -->
+  <view class="info-bar flex-between">
+    <text class="player-name">{{playerName}}</text>
+    <view class="progress-area">
+      <text class="progress-label">Story Progress</text>
+      <text class="progress-value">{{progressText}}</text>
+    </view>
+  </view>
+
+  <!-- Tab Bar 组件 -->
+  <tab-bar 
+    activeIndex="{{activeTabIndex}}"
+    bind:tabchange="onTabChange"
+  />
+</view>

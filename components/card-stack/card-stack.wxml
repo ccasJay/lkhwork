@@ -1,0 +1,42 @@
+<!--components/card-stack/card-stack.wxml-->
+<view 
+  class="card-stack"
+  bindtouchstart="onTouchStart"
+  bindtouchmove="onTouchMove"
+  bindtouchend="onTouchEnd"
+>
+  <!-- 遍历可见卡片，从后往前渲染以确保正确的层叠顺序 -->
+  <!-- 当只剩最后一张卡片时，隐藏堆栈效果（只显示当前卡片） -->
+  <block wx:for="{{cards}}" wx:key="id" wx:if="{{index >= currentIndex && index < currentIndex + maxVisibleCards}}">
+    <!-- 判断是否为最后一张卡片：如果是，则不显示后面的堆叠卡片 -->
+    <block wx:if="{{!(currentIndex === cards.length - 1 && index > currentIndex)}}">
+      <view 
+        class="card-wrapper {{index === currentIndex ? 'active' : 'stacked'}} {{isAnimating && index === currentIndex ? 'animating' : ''}}"
+        style="z-index: {{100 - (index - currentIndex)}}; {{index === currentIndex + 1 && nextCardAnimation ? '' : 'transform: scale(' + (1 - (index - currentIndex) * 0.05) + ') translateY(' + ((index - currentIndex) * 10) + 'rpx);'}}"
+        animation="{{index === currentIndex ? cardAnimation : (index === currentIndex + 1 ? nextCardAnimation : '')}}"
+      >
+        <card
+          cardData="{{item}}"
+          translateX="{{index === currentIndex && !cardAnimation ? translateX : 0}}"
+          rotation="{{index === currentIndex && !cardAnimation ? rotation : 0}}"
+          overlayOpacity="{{index === currentIndex ? overlayOpacity : 0}}"
+          overlayType="{{index === currentIndex ? overlayType : ''}}"
+        />
+      </view>
+    </block>
+  </block>
+  
+  <!-- 完成状态提示 - 所有卡片滑完后显示 -->
+  <view class="empty-state" wx:if="{{currentIndex >= cards.length && cards.length > 0}}">
+    <view class="empty-icon">🎉</view>
+    <text class="empty-title">恭喜完成！</text>
+    <text class="empty-text">你已经浏览完所有角色</text>
+  </view>
+  
+  <!-- 空数据状态提示 - 没有卡片数据时显示 -->
+  <view class="empty-state" wx:if="{{cards.length === 0}}">
+    <view class="empty-icon">📭</view>
+    <text class="empty-title">暂无数据</text>
+    <text class="empty-text">当前没有可浏览的角色</text>
+  </view>
+</view>

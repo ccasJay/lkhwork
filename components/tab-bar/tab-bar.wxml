@@ -1,0 +1,42 @@
+<!--components/tab-bar/tab-bar.wxml-->
+<!--
+  Tab Bar 组件
+  Requirements: 8.1, 8.2, 8.4
+-->
+<view class="tab-bar">
+  <view 
+    wx:for="{{tabs}}" 
+    wx:key="id"
+    class="tab-item {{activeIndex === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    bindtap="onTabTap"
+  >
+    <!-- 人物图标 -->
+    <view wx:if="{{item.icon === 'person'}}" class="tab-icon">
+      <view class="icon-person {{activeIndex === index ? 'icon-active' : ''}}">
+        <view class="person-head"></view>
+        <view class="person-body"></view>
+      </view>
+    </view>
+    
+    <!-- 文档图标 -->
+    <view wx:elif="{{item.icon === 'document'}}" class="tab-icon">
+      <view class="icon-document {{activeIndex === index ? 'icon-active' : ''}}">
+        <view class="doc-page"></view>
+        <view class="doc-lines">
+          <view class="doc-line"></view>
+          <view class="doc-line"></view>
+          <view class="doc-line short"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 消息图标 -->
+    <view wx:elif="{{item.icon === 'message'}}" class="tab-icon">
+      <view class="icon-message {{activeIndex === index ? 'icon-active' : ''}}">
+        <view class="message-bubble"></view>
+        <view class="message-tail"></view>
+      </view>
+    </view>
+  </view>
+</view>
