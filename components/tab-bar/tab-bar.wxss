@@ -12,6 +12,7 @@
   height: 100rpx;
   background-color: #FFFFFF;
   border-top: 1rpx solid #E5E7EB;
+  padding-bottom: 60rpx;
 }
 
 /* Tab 项 */
