@@ -1,0 +1,134 @@
+# 实现计划
+
+- [ ] 1. 初始化微信小程序项目结构
+  - 创建小程序基础目录结构 (pages, components, utils, images)
+  - 配置 app.json，设置页面路由和窗口样式
+  - 配置 app.wxss，设置全局样式变量
+  - 准备示例图片资源
+  - _Requirements: 1.1, 1.2_
+
+- [ ] 2. 实现主页面基础布局
+  - [ ] 2.1 创建 index 页面的 WXML 结构
+    - 实现 Header 区域（Logo 文字 + 筛选图标）
+    - 实现描述文字区域
+    - 实现卡片容器区域（棋盘格背景）
+    - 实现 Info Bar 区域（Player00 + Story Progress）
+    - _Requirements: 1.1, 1.2, 2.1, 2.2, 7.1, 7.2_
+  - [ ] 2.2 创建 index 页面的 WXSS 样式
+    - 实现整体页面布局（flex 布局）
+    - 实现 Header 样式
+    - 实现棋盘格背景样式
+    - 实现 Info Bar 样式
+    - _Requirements: 1.1, 1.2, 3.4, 7.1, 7.2_
+
+- [ ] 3. 实现卡片组件
+  - [ ] 3.1 创建 card 组件基础结构
+    - 创建 components/card 目录和文件
+    - 实现卡片 WXML 结构（图片、名称、职业、Overlay）
+    - 定义组件属性接口（cardData, translateX, rotation, overlayOpacity, overlayType）
+    - _Requirements: 3.1, 3.2, 3.3_
+  - [ ] 3.2 实现卡片组件样式
+    - 实现卡片圆角和阴影效果
+    - 实现名称和职业的白色文字样式
+    - 实现 Overlay 气泡样式
+    - _Requirements: 3.1, 3.2, 3.3, 4.2, 4.3_
+  - [ ]* 3.3 编写属性测试：卡片数据正确渲染
+    - **Property 1: 卡片数据正确渲染**
+    - **验证: Requirements 3.2, 3.3**
+
+- [ ] 4. 实现卡片堆栈组件
+  - [ ] 4.1 创建 card-stack 组件
+    - 创建 components/card-stack 目录和文件
+    - 实现多卡片层叠布局
+    - 实现 z-index 层级管理
+    - _Requirements: 6.1, 6.3_
+  - [ ]* 4.2 编写属性测试：卡片堆栈层级正确
+    - **Property 4: 卡片堆栈层级正确**
+    - **验证: Requirements 6.1**
+
+- [ ] 5. 实现触摸手势处理
+  - [ ] 5.1 实现触摸事件监听
+    - 实现 touchstart 事件处理（记录起始位置）
+    - 实现 touchmove 事件处理（计算位移和旋转）
+    - 实现 touchend 事件处理（判断滑动方向和阈值）
+    - _Requirements: 4.1, 5.1_
+  - [ ] 5.2 实现位移和旋转计算逻辑
+    - 实现 calculateRotation 函数（位移转旋转角度）
+    - 实现 calculateOverlayOpacity 函数（位移转透明度）
+    - 实现阈值判断逻辑
+    - _Requirements: 4.1, 5.1, 9.1, 9.2_
+  - [ ]* 5.3 编写属性测试：拖动位移与旋转角度成比例
+    - **Property 2: 拖动位移与旋转角度成比例**
+    - **验证: Requirements 4.1, 5.1**
+  - [ ]* 5.4 编写属性测试：Overlay 显示逻辑正确
+    - **Property 3: Overlay 显示逻辑正确**
+    - **验证: Requirements 4.2, 4.3, 9.1, 9.2**
+
+- [ ] 6. 实现卡片滑动动画
+  - [ ] 6.1 实现卡片飞出动画
+    - 使用 wx.createAnimation 实现滑出效果
+    - 实现左滑和右滑的不同动画路径
+    - 控制动画时长在 300ms 内
+    - _Requirements: 4.4, 5.2_
+  - [ ] 6.2 实现卡片回弹动画
+    - 实现未达阈值时的回弹效果
+    - 控制动画时长在 200ms 内
+    - _Requirements: 4.5, 5.3_
+  - [ ] 6.3 实现下一张卡片上浮动画
+    - 实现卡片移除后下一张卡片的过渡效果
+    - _Requirements: 5.4_
+
+- [ ] 7. 实现状态管理和进度更新
+  - [ ] 7.1 实现卡片数据管理
+    - 创建示例卡片数据数组
+    - 实现 currentIndex 状态管理
+    - 实现滑走后索引更新逻辑
+    - _Requirements: 6.2_
+  - [ ] 7.2 实现进度显示更新
+    - 实现进度格式化函数（X/20 格式）
+    - 实现滑走后进度递增逻辑
+    - _Requirements: 7.2, 7.3_
+  - [ ]* 7.3 编写属性测试：滑走卡片后索引正确更新
+    - **Property 5: 滑走卡片后索引正确更新**
+    - **验证: Requirements 6.2**
+  - [ ]* 7.4 编写属性测试：进度显示格式正确
+    - **Property 6: 进度显示格式正确**
+    - **验证: Requirements 7.2**
+  - [ ]* 7.5 编写属性测试：滑走卡片后进度递增
+    - **Property 7: 滑走卡片后进度递增**
+    - **验证: Requirements 7.3**
+
+- [ ] 8. 实现 Tab Bar 导航
+  - [ ] 8.1 创建自定义 Tab Bar 组件
+    - 创建 components/tab-bar 目录和文件
+    - 实现三个图标（人物、文档、消息）
+    - 实现激活状态的紫色高亮
+    - _Requirements: 8.1, 8.2, 8.4_
+  - [ ] 8.2 实现 Tab 切换逻辑
+    - 实现点击切换激活状态
+    - 预留页面导航接口
+    - _Requirements: 8.3_
+  - [ ]* 8.3 编写属性测试：Tab 激活状态正确
+    - **Property 8: Tab 激活状态正确**
+    - **验证: Requirements 8.4**
+
+- [ ] 9. 实现 Overlay 方向切换逻辑
+  - [ ] 9.1 实现方向切换时的 Overlay 过渡
+    - 实现拖动方向变化检测
+    - 实现 Overlay 淡入淡出效果
+    - _Requirements: 9.3_
+  - [ ]* 9.2 编写属性测试：方向切换时 Overlay 正确切换
+    - **Property 9: 方向切换时 Overlay 正确切换**
+    - **验证: Requirements 9.3**
+
+- [ ] 10. 实现边界情况处理
+  - [ ] 10.1 实现空数据和完成状态处理
+    - 实现所有卡片滑完后的提示界面
+    - 实现最后一张卡片时隐藏堆栈效果
+    - _Requirements: 6.1, 6.3_
+  - [ ] 10.2 实现图片加载错误处理
+    - 添加图片加载失败的占位图
+    - _Requirements: 3.1_
+
+- [ ] 11. 最终检查点
+  - 确保所有测试通过，如有问题请询问用户
