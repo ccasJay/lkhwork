@@ -12,6 +12,7 @@ Component({
         name: '',
         profession: '',
         image: '',
+        bgColor: '#f5f5f5',
         description: ''
       }
     },

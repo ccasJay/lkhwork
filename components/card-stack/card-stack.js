@@ -1,6 +1,5 @@
 // components/card-stack/card-stack.js
-const { calculateZIndex, calculateScale, calculateOffsetY } = require('../../utils/card-stack')
-const { calculateRotation, calculateOverlayOpacity, isOverThreshold, getSwipeDirection, hasDirectionChanged, calculateOverlayStateOnDirectionChange, createSwipeOutAnimation, createSnapBackAnimation, createNextCardAnimation } = require('../../utils/animation')
+const { calculateRotation, isOverThreshold, getSwipeDirection, calculateOverlayStateOnDirectionChange } = require('../../utils/animation')
 
 Component({
   /**
@@ -46,12 +45,32 @@ Component({
     startY: 0,
     // 是否正在拖动
     isDragging: false,
-    // 卡片飞出/回弹动画数据
-    cardAnimation: null,
-    // 下一张卡片上浮动画数据
-    nextCardAnimation: null,
     // 上一次的滑动方向（用于检测方向切换）
-    previousDirection: null
+    previousDirection: null,
+    // 可见卡片列表（用于渲染）
+    visibleCards: [],
+    // 是否已完成所有卡片
+    isCompleted: false,
+    // 是否为空数据
+    isEmpty: false,
+    // 拖动进度 (0-1)，用于下一张卡片的过渡动画
+    dragProgress: 0
+  },
+
+  /**
+   * 属性监听器
+   */
+  observers: {
+    'cards': function(cards) {
+      console.log('[card-stack] cards changed:', cards)
+      if (cards && cards.length > 0) {
+        this.updateVisibleCards()
+      }
+    },
+    'currentIndex': function(currentIndex) {
+      console.log('[card-stack] currentIndex changed:', currentIndex)
+      this.updateVisibleCards()
+    }
   },
 
   /**
@@ -64,6 +83,8 @@ Component({
       this.setData({
         screenWidth: systemInfo.windowWidth
       })
+      // 初始化可见卡片
+      this.updateVisibleCards()
     }
   },
 
@@ -72,24 +93,48 @@ Component({
    */
   methods: {
     /**
-     * 获取可见卡片列表
-     * 只返回当前卡片及其后面的几张卡片
+     * 更新可见卡片列表（支持循环）
+     * 将计算后的卡片数据存入 data 供模板使用
      */
-    getVisibleCards() {
-      const { cards, currentIndex, maxVisibleCards } = this.data
+    updateVisibleCards() {
+      const cards = this.data.cards || []
+      const currentIndex = this.data.currentIndex || 0
+      const maxVisibleCards = this.data.maxVisibleCards || 3
+      
+      console.log('[card-stack] updateVisibleCards:', { cardsLength: cards.length, currentIndex, maxVisibleCards })
+      
+      if (cards.length === 0) {
+        this.setData({
+          visibleCards: [],
+          isCompleted: false,
+          isEmpty: true
+        })
+        return
+      }
+      
       const visibleCards = []
       
-      for (let i = currentIndex; i < Math.min(currentIndex + maxVisibleCards, cards.length); i++) {
+      // 循环获取可见卡片
+      for (let i = 0; i < Math.min(maxVisibleCards, cards.length); i++) {
+        const cardIndex = (currentIndex + i) % cards.length
         visibleCards.push({
-          ...cards[i],
-          index: i,
-          zIndex: calculateZIndex(i, currentIndex),
-          scale: calculateScale(i, currentIndex),
-          offsetY: calculateOffsetY(i, currentIndex)
+          ...cards[cardIndex],
+          originalIndex: cardIndex,
+          zIndex: 100 - i,
+          scale: 1 - i * 0.05,
+          offsetY: i * 10,
+          isActive: i === 0,
+          isNext: i === 1
         })
       }
       
-      return visibleCards
+      console.log('[card-stack] visibleCards:', visibleCards)
+      
+      this.setData({
+        visibleCards: visibleCards,
+        isCompleted: false,  // 循环模式下永不完成
+        isEmpty: false
+      })
     },
 
     /**
@@ -107,16 +152,17 @@ Component({
       // 如果正在动画中，忽略触摸事件
       if (this.data.isAnimating) return
       
-      // 如果没有卡片可滑动，忽略触摸事件
-      if (this.data.currentIndex >= this.data.cards.length) return
+      const cards = this.data.cards || []
+      
+      // 如果没有卡片，忽略触摸事件
+      if (cards.length === 0) return
       
       const touch = e.touches[0]
       this.setData({
         startX: touch.clientX,
         startY: touch.clientY,
         isDragging: true,
-        previousDirection: null,  // 重置方向状态
-        cardAnimation: null  // 清除之前的动画
+        previousDirection: null
       })
     },
 
@@ -145,13 +191,18 @@ Component({
       // 获取当前方向用于下次比较
       const currentDirection = getSwipeDirection(deltaX)
       
+      // 计算拖动进度 (0-1)，用于下一张卡片的过渡
+      const threshold = screenWidth * 0.3
+      const dragProgress = Math.min(1, Math.abs(deltaX) / threshold)
+      
       // 更新状态
       this.setData({
         translateX: deltaX,
         rotation: rotation,
         overlayOpacity: overlayState.overlayOpacity,
         overlayType: overlayState.overlayType || '',
-        previousDirection: currentDirection
+        previousDirection: currentDirection,
+        dragProgress: dragProgress
       })
     },
 
@@ -182,29 +233,31 @@ Component({
 
     /**
      * 卡片滑出动画
-     * 使用 wx.createAnimation 实现滑出效果
+     * 使用 CSS transition 实现滑出效果
      * @param {string} direction - 滑动方向 'left' | 'right'
      */
     animateCardOut(direction) {
       const { screenWidth } = this.data
       
-      // 先重置手动 transform，让动画接管
+      // 计算目标位置（从当前位置飞出）
+      const targetX = direction === 'right' ? screenWidth * 1.5 : -screenWidth * 1.5
+      const targetRotation = direction === 'right' ? 30 : -30
+      
       this.setData({
         isAnimating: true,
-        translateX: 0,
-        rotation: 0,
-        overlayOpacity: 1
+        dragProgress: 1  // 保持下一张卡片在最终位置
       })
       
-      // 使用 wx.createAnimation 创建飞出动画
+      // 使用 requestAnimationFrame 确保状态更新后再开始动画
       setTimeout(() => {
-        const cardAnimation = createSwipeOutAnimation(direction, screenWidth, 300)
         this.setData({
-          cardAnimation: cardAnimation
+          translateX: targetX,
+          rotation: targetRotation,
+          overlayOpacity: 1
         })
-      }, 10)
+      }, 16)
       
-      // 动画完成后触发事件并准备下一张卡片动画
+      // 动画完成后触发事件
       setTimeout(() => {
         if (direction === 'left') {
           this.triggerSwipeLeft()
@@ -212,40 +265,36 @@ Component({
           this.triggerSwipeRight()
         }
         
-        // 触发下一张卡片上浮动画
-        this.animateNextCardUp()
-        
         this.resetCardState()
-      }, 320)
+      }, 350)
     },
 
     /**
      * 卡片回弹动画
-     * 使用 wx.createAnimation 实现回弹效果
+     * 使用 CSS transition 实现回弹效果
      */
     animateCardBack() {
       this.setData({
         isAnimating: true
       })
       
-      // 使用 wx.createAnimation 创建回弹动画
-      const cardAnimation = createSnapBackAnimation(200)
-      
-      this.setData({
-        cardAnimation: cardAnimation,
-        translateX: 0,
-        rotation: 0,
-        overlayOpacity: 0,
-        overlayType: ''
-      })
+      // 使用 requestAnimationFrame 确保状态更新后再开始动画
+      setTimeout(() => {
+        this.setData({
+          translateX: 0,
+          rotation: 0,
+          overlayOpacity: 0,
+          overlayType: '',
+          dragProgress: 0
+        })
+      }, 16)
       
       // 动画完成后重置状态
       setTimeout(() => {
         this.setData({
-          isAnimating: false,
-          cardAnimation: null
+          isAnimating: false
         })
-      }, 220)
+      }, 250)
     },
 
     /**
@@ -253,28 +302,18 @@ Component({
      * 实现卡片移除后下一张卡片的过渡效果
      */
     animateNextCardUp() {
-      // 使用 wx.createAnimation 创建上浮动画
-      const nextCardAnimation = createNextCardAnimation(300)
-      
-      this.setData({
-        nextCardAnimation: nextCardAnimation
-      })
-      
-      // 动画完成后清除动画数据
-      setTimeout(() => {
-        this.setData({
-          nextCardAnimation: null
-        })
-      }, 300)
+      // 下一张卡片的动画由 CSS transition 自动处理
     },
 
     /**
      * 触发左滑事件
      */
     triggerSwipeLeft() {
+      const cards = this.data.cards || []
+      const currentIndex = this.data.currentIndex || 0
       this.triggerEvent('swipeleft', {
-        card: this.data.cards[this.data.currentIndex],
-        index: this.data.currentIndex
+        card: cards[currentIndex],
+        index: currentIndex
       })
     },
 
@@ -282,9 +321,11 @@ Component({
      * 触发右滑事件
      */
     triggerSwipeRight() {
+      const cards = this.data.cards || []
+      const currentIndex = this.data.currentIndex || 0
       this.triggerEvent('swiperight', {
-        card: this.data.cards[this.data.currentIndex],
-        index: this.data.currentIndex
+        card: cards[currentIndex],
+        index: currentIndex
       })
     },
 
@@ -298,9 +339,11 @@ Component({
         overlayOpacity: 0,
         overlayType: '',
         isAnimating: false,
-        cardAnimation: null,
-        previousDirection: null
+        previousDirection: null,
+        dragProgress: 0
       })
+      // 更新可见卡片列表
+      this.updateVisibleCards()
     }
   }
 })

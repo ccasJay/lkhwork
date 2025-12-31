@@ -73,21 +73,16 @@
 }
 
 /* ========================================
-   卡片容器区域（棋盘格背景）
+   卡片容器区域
    Requirements: 3.4, 3.5
    ======================================== */
 .card-container {
   flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 16rpx;
-  margin-bottom: 32rpx;
-  border-radius: var(--border-radius-lg);
-  overflow: hidden;
   position: relative;
-  min-height: 0;
-  max-height: 75vh;
+  margin: 0;
+  overflow: hidden;
+  min-height: 400rpx;
+  background-color: #FFFFFF;
 }
 
 /* 卡片占位符（临时，将在后续任务中替换为实际卡片组件） */

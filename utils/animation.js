@@ -72,10 +72,10 @@ function createNextCardAnimation(duration = 300) {
  * 计算 Overlay 透明度
  * @param {number} deltaX - 水平位移
  * @param {number} screenWidth - 屏幕宽度
- * @param {number} threshold - 开始显示的阈值比例，默认0.2
+ * @param {number} threshold - 开始显示的阈值比例，默认0.05（很小的位移就开始显示）
  * @returns {number} 透明度 0-1
  */
-function calculateOverlayOpacity(deltaX, screenWidth, threshold = 0.2) {
+function calculateOverlayOpacity(deltaX, screenWidth, threshold = 0.05) {
   const absX = Math.abs(deltaX)
   const thresholdPx = screenWidth * threshold
   
@@ -83,8 +83,8 @@ function calculateOverlayOpacity(deltaX, screenWidth, threshold = 0.2) {
     return 0
   }
   
-  // 从阈值开始，到屏幕宽度50%时达到最大透明度
-  const maxDistance = screenWidth * 0.5
+  // 从阈值开始，到屏幕宽度25%时达到最大透明度（更快达到最大）
+  const maxDistance = screenWidth * 0.25
   const progress = (absX - thresholdPx) / (maxDistance - thresholdPx)
   return Math.min(1, Math.max(0, progress))
 }
@@ -132,10 +132,10 @@ function hasDirectionChanged(previousDirection, currentDirection) {
  * @param {number} deltaX - 当前水平位移
  * @param {number} screenWidth - 屏幕宽度
  * @param {string|null} previousDirection - 之前的方向
- * @param {number} threshold - 显示阈值比例，默认0.2
+ * @param {number} threshold - 显示阈值比例，默认0.05
  * @returns {Object} { overlayType: string|null, overlayOpacity: number, directionChanged: boolean }
  */
-function calculateOverlayStateOnDirectionChange(deltaX, screenWidth, previousDirection, threshold = 0.2) {
+function calculateOverlayStateOnDirectionChange(deltaX, screenWidth, previousDirection, threshold = 0.05) {
   const currentDirection = getSwipeDirection(deltaX)
   const directionChanged = hasDirectionChanged(previousDirection, currentDirection)
   

@@ -2,36 +2,32 @@
 
 /* 卡片堆栈容器 */
 .card-stack {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   touch-action: none;
+  background-color: #ffffff;
 }
 
 /* 卡片包装器 - 用于定位和层叠 */
 .card-wrapper {
   position: absolute;
-  left: 24rpx;
-  right: 24rpx;
-  top: 24rpx;
-  bottom: 24rpx;
-  will-change: transform, z-index;
+  left: 32rpx;
+  right: 32rpx;
+  top: 32rpx;
+  bottom: 32rpx;
+  will-change: transform;
+  transform-origin: center bottom;
 }
 
-/* 活动卡片（最上层） */
+/* 活动卡片（最上层）- 拖动时无过渡，松手后有过渡 */
 .card-wrapper.active {
-  /* 活动卡片不需要额外的过渡效果，由触摸事件控制 */
+  transition: none;
 }
 
-/* 活动卡片动画状态 */
-.card-wrapper.active.animating {
-  transition: transform 0.3s ease-out;
-}
-
-/* 堆叠卡片（背景层） */
+/* 堆叠卡片（背景层）- 始终有过渡效果 */
 .card-wrapper.stacked {
   pointer-events: none;
   transition: transform 0.3s ease-out;
@@ -39,6 +35,10 @@
 
 /* 空状态提示 */
 .empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   justify-content: center;

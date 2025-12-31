@@ -10,10 +10,10 @@ Page({
     // 进度信息
     progress: {
       current: 1,
-      total: 20
+      total: 5
     },
     // 进度显示文字
-    progressText: '1/20',
+    progressText: '1/5',
     // 卡片数据
     cards: [],
     // 当前卡片索引
@@ -26,7 +26,7 @@ Page({
     // 加载卡片数据
     this.setData({
       cards: sampleCards,
-      progressText: formatProgress(1, 20)
+      progressText: formatProgress(1, 5)
     })
     // 更新描述文字为第一张卡片的描述
     this.updateDescriptionText(0)
@@ -58,18 +58,20 @@ Page({
 
   /**
    * 处理卡片滑走后的状态更新
-   * 更新当前索引和进度
+   * 更新当前索引和进度（循环模式）
    */
   handleCardSwiped() {
     const { currentIndex, progress, cards } = this.data
-    const nextIndex = getNextIndex(currentIndex, cards.length)
     
-    // 计算新的进度值
-    const newProgress = progress.current + 1
+    // 循环计算下一个索引
+    const nextIndex = (currentIndex + 1) % cards.length
+    
+    // 计算新的进度值（循环时重置）
+    const newProgress = nextIndex === 0 ? 1 : progress.current + 1
     
     // 更新状态
     this.setData({
-      currentIndex: nextIndex === -1 ? currentIndex + 1 : nextIndex,
+      currentIndex: nextIndex,
       progress: {
         ...progress,
         current: newProgress
@@ -78,12 +80,7 @@ Page({
     })
     
     // 更新描述文字为下一张卡片的描述
-    if (nextIndex !== -1) {
-      this.updateDescriptionText(nextIndex)
-    } else {
-      // 所有卡片滑完，更新为完成状态
-      this.updateDescriptionText(currentIndex + 1)
-    }
+    this.updateDescriptionText(nextIndex)
   },
 
   // 左滑事件处理

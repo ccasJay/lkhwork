@@ -2,20 +2,25 @@
 
 /* 卡片容器 */
 .card {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   border-radius: 24rpx;
   overflow: hidden;
   box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
-  background-color: #f5f5f5;
   will-change: transform;
   transform-origin: center center;
   -webkit-transform-origin: center center;
+  background-color: #f5f5f5;
 }
 
 /* 卡片图片 */
 .card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -23,13 +28,15 @@
 
 /* 图片加载失败占位图 */
 .card-image-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
 }
 
 .placeholder-icon {
@@ -97,10 +104,10 @@
 /* Overlay 气泡样式 */
 .overlay-bubble {
   background-color: #ffffff;
-  border-radius: 20rpx;
-  padding: 20rpx 28rpx;
-  max-width: 280rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  border-radius: 24rpx;
+  padding: 24rpx 32rpx;
+  max-width: 320rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
 }
 
 /* 右滑气泡 - 左下角尖角效果 */
@@ -139,7 +146,8 @@
 
 /* Overlay 文字样式 */
 .overlay-text {
-  font-size: 26rpx;
+  font-size: 36rpx;
+  font-weight: 500;
   color: #333333;
   line-height: 1.4;
 }

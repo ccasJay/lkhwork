@@ -13,8 +13,8 @@
     <text class="description-text">{{descriptionText}}</text>
   </view>
 
-  <!-- 卡片容器区域（棋盘格背景） -->
-  <view class="card-container checkerboard-bg">
+  <!-- 卡片容器区域 -->
+  <view class="card-container">
     <!-- 卡片堆栈组件 -->
     <card-stack
       cards="{{cards}}"
