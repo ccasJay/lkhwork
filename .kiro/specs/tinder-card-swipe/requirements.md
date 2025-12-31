@@ -47,6 +47,7 @@
 2. WHEN a card is displayed THEN the Card_Component SHALL show the character name in white text at the bottom left of the card
 3. WHEN a card is displayed THEN the Card_Component SHALL show the character profession in smaller white text below the name
 4. WHEN multiple cards exist THEN the Card_Stack SHALL display a checkered pattern background behind the cards
+5. WHEN displaying the card THEN the Card_Component SHALL fill the available card container area with minimal margins (16rpx) to maximize card visibility
 
 ### Requirement 4
 

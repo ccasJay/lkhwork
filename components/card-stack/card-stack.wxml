@@ -1,9 +1,9 @@
 <!--components/card-stack/card-stack.wxml-->
 <view 
   class="card-stack"
-  bindtouchstart="onTouchStart"
-  bindtouchmove="onTouchMove"
-  bindtouchend="onTouchEnd"
+  catchtouchstart="onTouchStart"
+  catchtouchmove="onTouchMove"
+  catchtouchend="onTouchEnd"
 >
   <!-- 遍历可见卡片，从后往前渲染以确保正确的层叠顺序 -->
   <!-- 当只剩最后一张卡片时，隐藏堆栈效果（只显示当前卡片） -->
@@ -12,13 +12,11 @@
     <block wx:if="{{!(currentIndex === cards.length - 1 && index > currentIndex)}}">
       <view 
         class="card-wrapper {{index === currentIndex ? 'active' : 'stacked'}} {{isAnimating && index === currentIndex ? 'animating' : ''}}"
-        style="z-index: {{100 - (index - currentIndex)}}; {{index === currentIndex + 1 && nextCardAnimation ? '' : 'transform: scale(' + (1 - (index - currentIndex) * 0.05) + ') translateY(' + ((index - currentIndex) * 10) + 'rpx);'}}"
-        animation="{{index === currentIndex ? cardAnimation : (index === currentIndex + 1 ? nextCardAnimation : '')}}"
+        style="z-index: {{100 - (index - currentIndex)}}; {{index === currentIndex && !isAnimating ? 'transform: translateX(' + translateX + 'px) rotate(' + rotation + 'deg);' : (index !== currentIndex ? 'transform: scale(' + (1 - (index - currentIndex) * 0.05) + ') translateY(' + ((index - currentIndex) * 10) + 'rpx);' : '')}}"
+        animation="{{index === currentIndex && isAnimating ? cardAnimation : (index === currentIndex + 1 ? nextCardAnimation : '')}}"
       >
         <card
           cardData="{{item}}"
-          translateX="{{index === currentIndex && !cardAnimation ? translateX : 0}}"
-          rotation="{{index === currentIndex && !cardAnimation ? rotation : 0}}"
           overlayOpacity="{{index === currentIndex ? overlayOpacity : 0}}"
           overlayType="{{index === currentIndex ? overlayType : ''}}"
         />

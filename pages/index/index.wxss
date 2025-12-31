@@ -74,14 +74,14 @@
 
 /* ========================================
    卡片容器区域（棋盘格背景）
-   Requirements: 3.4
+   Requirements: 3.4, 3.5
    ======================================== */
 .card-container {
   flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 24rpx;
+  margin: 16rpx;
   border-radius: var(--border-radius-lg);
   overflow: hidden;
   position: relative;

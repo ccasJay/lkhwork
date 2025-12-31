@@ -10,6 +10,8 @@
   box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
   background-color: #f5f5f5;
   will-change: transform;
+  transform-origin: center center;
+  -webkit-transform-origin: center center;
 }
 
 /* 卡片图片 */

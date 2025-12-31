@@ -21,7 +21,7 @@ Component({
   data: {
     tabs: [
       { id: 'person', icon: 'person', label: '角色' },
-      { id: 'document', icon: 'document', label: '文档' },
+      { id: 'camera', icon: 'camera', label: '视频' },
       { id: 'message', icon: 'message', label: '消息' }
     ]
   },

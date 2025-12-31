@@ -15,16 +15,6 @@ Component({
         description: ''
       }
     },
-    // X轴位移
-    translateX: {
-      type: Number,
-      value: 0
-    },
-    // 旋转角度
-    rotation: {
-      type: Number,
-      value: 0
-    },
     // Overlay透明度
     overlayOpacity: {
       type: Number,

@@ -1,5 +1,5 @@
 <!--components/card/card.wxml-->
-<view class="card" style="transform: translateX({{translateX}}px) rotate({{rotation}}deg);">
+<view class="card">
   <!-- 卡片图片 - 正常显示 -->
   <image 
     wx:if="{{!imageError}}"
@@ -24,7 +24,7 @@
   <!-- 右滑 Overlay - 正向气泡 -->
   <view 
     class="overlay overlay-right" 
-    wx:if="{{overlayType === 'right'}}"
+    wx:if="{{overlayType === 'right' && overlayOpacity > 0}}"
     style="opacity: {{overlayOpacity}};"
   >
     <view class="overlay-bubble">
@@ -35,7 +35,7 @@
   <!-- 左滑 Overlay - 负向气泡 -->
   <view 
     class="overlay overlay-left" 
-    wx:if="{{overlayType === 'left'}}"
+    wx:if="{{overlayType === 'left' && overlayOpacity > 0}}"
     style="opacity: {{overlayOpacity}};"
   >
     <view class="overlay-bubble">

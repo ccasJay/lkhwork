@@ -11,32 +11,31 @@
     data-index="{{index}}"
     bindtap="onTabTap"
   >
-    <!-- 人物图标 -->
+    <!-- 双人图标 -->
     <view wx:if="{{item.icon === 'person'}}" class="tab-icon">
-      <view class="icon-person {{activeIndex === index ? 'icon-active' : ''}}">
-        <view class="person-head"></view>
-        <view class="person-body"></view>
-      </view>
+      <image 
+        class="icon-image" 
+        src="{{activeIndex === index ? '/images/icon-users-active.svg' : '/images/icon-users.svg'}}" 
+        mode="aspectFit"
+      />
     </view>
     
-    <!-- 文档图标 -->
-    <view wx:elif="{{item.icon === 'document'}}" class="tab-icon">
-      <view class="icon-document {{activeIndex === index ? 'icon-active' : ''}}">
-        <view class="doc-page"></view>
-        <view class="doc-lines">
-          <view class="doc-line"></view>
-          <view class="doc-line"></view>
-          <view class="doc-line short"></view>
-        </view>
-      </view>
+    <!-- 摄像机图标 -->
+    <view wx:elif="{{item.icon === 'camera'}}" class="tab-icon">
+      <image 
+        class="icon-image" 
+        src="{{activeIndex === index ? '/images/icon-video-active.svg' : '/images/icon-video.svg'}}" 
+        mode="aspectFit"
+      />
     </view>
     
-    <!-- 消息图标 -->
+    <!-- 聊天气泡图标 -->
     <view wx:elif="{{item.icon === 'message'}}" class="tab-icon">
-      <view class="icon-message {{activeIndex === index ? 'icon-active' : ''}}">
-        <view class="message-bubble"></view>
-        <view class="message-tail"></view>
-      </view>
+      <image 
+        class="icon-image" 
+        src="{{activeIndex === index ? '/images/icon-chat-active.svg' : '/images/icon-chat.svg'}}" 
+        mode="aspectFit"
+      />
     </view>
   </view>
 </view>

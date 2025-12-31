@@ -115,7 +115,8 @@ Component({
         startX: touch.clientX,
         startY: touch.clientY,
         isDragging: true,
-        previousDirection: null  // 重置方向状态
+        previousDirection: null,  // 重置方向状态
+        cardAnimation: null  // 清除之前的动画
       })
     },
 
@@ -165,18 +166,18 @@ Component({
       const { translateX, screenWidth } = this.data
       const direction = getSwipeDirection(translateX)
       
+      this.setData({
+        isDragging: false
+      })
+      
       // 判断是否超过阈值
-      if (isOverThreshold(translateX, screenWidth)) {
+      if (direction && isOverThreshold(translateX, screenWidth)) {
         // 超过阈值，执行滑出动画
         this.animateCardOut(direction)
       } else {
         // 未超过阈值，执行回弹动画
         this.animateCardBack()
       }
-      
-      this.setData({
-        isDragging: false
-      })
     },
 
     /**
@@ -187,14 +188,21 @@ Component({
     animateCardOut(direction) {
       const { screenWidth } = this.data
       
-      // 使用 wx.createAnimation 创建飞出动画
-      const cardAnimation = createSwipeOutAnimation(direction, screenWidth, 300)
-      
+      // 先重置手动 transform，让动画接管
       this.setData({
         isAnimating: true,
-        cardAnimation: cardAnimation,
+        translateX: 0,
+        rotation: 0,
         overlayOpacity: 1
       })
+      
+      // 使用 wx.createAnimation 创建飞出动画
+      setTimeout(() => {
+        const cardAnimation = createSwipeOutAnimation(direction, screenWidth, 300)
+        this.setData({
+          cardAnimation: cardAnimation
+        })
+      }, 10)
       
       // 动画完成后触发事件并准备下一张卡片动画
       setTimeout(() => {
@@ -208,7 +216,7 @@ Component({
         this.animateNextCardUp()
         
         this.resetCardState()
-      }, 300)
+      }, 320)
     },
 
     /**
@@ -216,12 +224,17 @@ Component({
      * 使用 wx.createAnimation 实现回弹效果
      */
     animateCardBack() {
+      this.setData({
+        isAnimating: true
+      })
+      
       // 使用 wx.createAnimation 创建回弹动画
       const cardAnimation = createSnapBackAnimation(200)
       
       this.setData({
-        isAnimating: true,
         cardAnimation: cardAnimation,
+        translateX: 0,
+        rotation: 0,
         overlayOpacity: 0,
         overlayType: ''
       })
@@ -230,11 +243,9 @@ Component({
       setTimeout(() => {
         this.setData({
           isAnimating: false,
-          cardAnimation: null,
-          translateX: 0,
-          rotation: 0
+          cardAnimation: null
         })
-      }, 200)
+      }, 220)
     },
 
     /**
